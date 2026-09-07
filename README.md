@@ -1,377 +1,258 @@
 # Spring E-Commerce App
 
-<p align="center">
-  <img src="docs/images/product-list.png" width="900">
-</p>
-
-<p align="center">
-
 ![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring MVC](https://img.shields.io/badge/Spring-MVC-success)
-![Hibernate](https://img.shields.io/badge/Hibernate-ORM-blue)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-blue)
-![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/CI/CD-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)
-![AWS](https://img.shields.io/badge/Hosted_on-AWS-FF9900?logo=amazonaws&logoColor=white)
+![Spring MVC](https://img.shields.io/badge/Spring%20MVC-5.3-success)
+![Hibernate](https://img.shields.io/badge/Hibernate-5.6-blue)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-Workflow-2088FF?logo=githubactions&logoColor=white)
 
-</p>
+Spring E-Commerce App is a Java web application for managing products through a server-rendered Spring MVC interface. It uses Hibernate for persistence, JSP for views, and MySQL for data storage.
 
----
+![Product list](docs/images/product-list.png)
 
-# Overview
+## Features
 
-Spring E-Commerce App is a production-ready Java web application built using **Spring MVC**, **Hibernate ORM**, **JSP**, and **MySQL**.
+- List products
+- View an individual product
+- Create products
+- Edit products
+- Delete products
+- Validate product data on the server
+- Store product and product-detail data in MySQL
+- Run the application and database with Docker Compose
 
-The application allows administrators to manage products through a complete CRUD interface while following a clean layered MVC architecture.
+## Technology Stack
 
-The project is fully containerized using Docker, orchestrated with Docker Compose, automatically deployed using GitHub Actions, and hosted on AWS EC2.
+| Area | Technology |
+| --- | --- |
+| Language | Java 17 |
+| Web framework | Spring MVC 5.3.30 |
+| Persistence | Hibernate ORM 5.6.15 |
+| Views | JSP |
+| UI assets | Bootstrap and project CSS |
+| Database | MySQL 8.0 |
+| Application server | Apache Tomcat 9 with JDK 17 |
+| Build tool | Maven |
+| Containers | Docker and Docker Compose |
+| Image registry | Docker Hub |
+| Automation | GitHub Actions |
 
----
+## Architecture
 
-# Features
+The application is organized into the following layers:
 
-- Product Management (CRUD)
-- Product Details
-- Product Image Upload
-- Hibernate Validation
-- Responsive Bootstrap UI
-- Layered MVC Architecture
-- Dockerized Application
-- Docker Compose Multi-Container Setup
-- Automated CI/CD Pipeline
-- AWS EC2 Deployment
-- Environment Variable Configuration
+- **Controller:** Maps HTTP requests under `/products`.
+- **Service:** Coordinates product operations.
+- **DAO:** Performs database operations through Hibernate.
+- **Entity:** Represents `Product` and `ProductDetails` records.
+- **View:** Renders JSP pages for lists, forms, and product details.
 
----
+## Screenshots
 
-## Tech Stack
+### Product list
 
-* **Programming Language:** Java 17
-* **Backend:** Spring MVC, Hibernate ORM
-* **Frontend:** JSP, CSS , Bootstrap 5
-* **Database:** MySQL 8
-* **Server:** Apache Tomcat 10
-* **Build Tool:** Maven
-* **Containerization:** Docker, Docker Compose
-* **CI/CD:** GitHub Actions
-* **Cloud Platform:** AWS EC2
-* **Container Registry:** Docker Hub
-* **Version Control:** Git & GitHub
+![Product list](docs/images/product-list.png)
 
----
+### Add product
 
-## Architecture Overview
+![Add product](docs/images/add-product.png)
 
-This project follows the standard **MVC layered architecture**:
+### Product details
 
-- **Controller Layer** → Handles HTTP requests and responses 
-- **Service Layer** → Contains business logic 
-- **DAO Layer** → Interacts with the database using Hibernate 
-- **View Layer (JSP)** → Displays UI using Bootstrap 
-
-This separation improves maintainability, scalability, and testability.
-
----
-
-## Deployment Architecture
-
-This project follows a modern **CI/CD deployment architecture**:
-
-- **GitHub Repository** → Stores the application source code and Docker configuration.
-- **GitHub Actions** → Automatically builds, packages, and deploys the application whenever changes are pushed to the `main` branch.
-- **Docker Hub** → Hosts the versioned Docker image built by the CI/CD pipeline.
-- **AWS EC2** → Hosts the Dockerized Spring MVC application in the production environment.
-- **Docker Compose** → Manages the application container lifecycle on the EC2 instance.
-- **Apache Tomcat Container** → Runs the packaged Spring MVC application (`WAR` file).
-- **Amazon RDS (MySQL)** → Provides a managed MySQL database service for persistent data storage, securely connected to the application running on AWS EC2.
-
-This deployment pipeline enables automated builds, consistent deployments, containerized execution, and reliable production updates.
-
----
-
-##  Screenshots
-
-###  Product Inventory (List View)
-
-Displays all products with price, availability, and actions.
-
-<p align="center">
-  <img src="docs/images/product-list.png" width="800"/>
-</p>
-
-###  Add New Product
-
-Form to create a new product with validation and image upload.
-
-<p align="center">
-  <img src="docs/images/add-product.png" width="800"/>
-</p>
-
-###  Product Details
-
-Detailed view of a single product including image and metadata.
-
-<p align="center">
-  <img src="docs/images/product-details.png" width="800"/>
-</p>
-
----
-
-## Project Structure
-
-```
-spring-ecommerce-app/
-│
-├── .github/
-│   └── workflows/
-│       └── deploy.yml                 # GitHub Actions CI/CD pipeline
-│
-├── database/
-│   └── sql_script.sql                 # Database schema & initial data
-│
-├── src/
-│   └── main/
-│       ├── java/com.adminPanel.app/
-│       │
-│       │   ├── config/
-│       │   │   ├── HibernateConfig.java    # Hibernate & DB configuration
-│       │   │   └── WebConfig.java          # Spring MVC configuration
-│       │   │
-│       │   ├── controller/
-│       │   │   └── ProductController.java  # Handles HTTP requests
-│       │   │
-│       │   ├── dao/
-│       │   │   ├── ProductDao.java         # DAO interface
-│       │   │   └── ProductDaoImpl.java     # DAO implementation
-│       │   │
-│       │   ├── entity/
-│       │   │   ├── Product.java            # Product entity
-│       │   │   └── ProductDetails.java     # Product details entity
-│       │   │
-│       │   └── service/
-│       │       ├── ProductService.java     # Service interface
-│       │       └── ProductServiceImpl.java # Business logic
-│       │
-│       └── webapp/
-│           ├── resources/
-│           │   ├── css/
-│           │   │   ├── bootstrap.min.css
-│           │   │   └── style.css
-│           │   │
-│           │   ├── js/
-│           │   │   └── bootstrap.bundle.min.js
-│           │   │
-│           │   └── images/                 # Uploaded product images
-│           │
-│           ├── WEB-INF/
-│           │   └── view/
-│           │       ├── product-form.jsp
-│           │       ├── product-list.jsp
-│           │       └── product-view.jsp
-│           │
-│           └── web.xml                     # DispatcherServlet configuration
-│
-├── Dockerfile                             # Builds the application Docker image
-├── docker-compose.yml                     # Defines the production container
-├── .dockerignore                          # Docker build exclusions
-│
-├── pom.xml                                # Maven dependencies
-└── README.md
-```
-
----
-
-## CI/CD Pipeline
-
-The project uses **GitHub Actions** to automate the deployment process. The workflow is **manually triggered** using **`workflow_dispatch`**, allowing deployments to be performed only when a new release is ready.
-
-### Pipeline Steps
-
-1. Checkout the latest source code from the repository.
-2. Authenticate with Docker Hub using GitHub Secrets.
-3. Build the Docker image for the Spring MVC application.
-4. Push the Docker image to Docker Hub.
-5. Configure SSH access to the AWS EC2 instance.
-6. Connect to the EC2 instance via SSH.
-7. Pull the latest Docker image using Docker Compose.
-8. Recreate and restart the application container.
-9. Remove unused Docker images to free disk space.
-
-This manual deployment workflow provides controlled, repeatable, and reliable deployments while ensuring the production server always runs the latest application image.
-
----
-# Getting Started
-
-Follow these steps to run the project on your local machine.
+![Product details](docs/images/product-details.png)
 
 ## Prerequisites
 
-Make sure you have the following installed:
+- Git
+- Docker Engine
+- Docker Compose v2
 
-* Git
-* Docker
-* Docker Compose
+Java 17 and Maven are also required when building outside Docker.
 
----
+## Run Locally
 
-## 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/abdelrahmanelhabal/spring-ecommerce-app.git
 cd spring-ecommerce-app
 ```
 
----
+### 2. Resolve the Dockerfile name
 
-## 2. Configure Environment Variables
+The repository currently contains a lowercase file named `dockerfile`, while `docker-compose.yml` refers to `Dockerfile`. Docker filenames are case-sensitive on Linux. Rename the file before using Compose:
 
-Create a `.env` file in the project root with the following configuration:
+```bash
+mv dockerfile Dockerfile
+```
+
+The GitHub Actions workflow also uses Docker's default `Dockerfile` lookup, so this rename is required for that workflow to build successfully.
+
+### 3. Create `.env`
+
+Create `.env` in the repository root. Do not commit this file.
 
 ```env
-# Database Connection
-hibernate.connection.driver_class=com.mysql.cj.jdbc.Driver
-hibernate.connection.url=jdbc:mysql://<YOUR_DATABASE_HOST>:3306/<YOUR_DATABASE_NAME>?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-hibernate.connection.username=<YOUR_DATABASE_USERNAME>
-hibernate.connection.password=<YOUR_DATABASE_PASSWORD>
+MYSQL_ROOT_PASSWORD=root
+MYSQL_DATABASE=ProductDB
 
-# Hibernate Configuration
+hibernate.connection.driver_class=com.mysql.cj.jdbc.Driver
+hibernate.connection.url=jdbc:mysql://db:3306/ProductDB?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+hibernate.connection.username=root
+hibernate.connection.password=root
+
 hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
 hibernate.show_sql=true
 hibernate.hbm2ddl.auto=update
 hibernate.current_session_context_class=org.springframework.orm.hibernate5.SpringSessionContext
 ```
 
-Replace the placeholder values with your own database credentials.
+These values are suitable for local development only. Use a strong password and external secret management for any shared or production environment.
 
-> **Example**
->
-> ```env
-> hibernate.connection.driver_class=com.mysql.cj.jdbc.Driver
-> hibernate.connection.url=jdbc:mysql://your-rds-endpoint.amazonaws.com:3306/ProductDB?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
-> hibernate.connection.username=admin
-> hibernate.connection.password=your_password
->
-> hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
-> hibernate.show_sql=true
-> hibernate.hbm2ddl.auto=update
-> hibernate.current_session_context_class=org.springframework.orm.hibernate5.SpringSessionContext
-> ```
-
-> **Important**
->
-> * Never commit your `.env` file to version control.
-> * Ensure your MySQL database is running and accessible before starting the application.
-> * If you're using Amazon RDS or another cloud-hosted MySQL database, make sure it accepts connections from your machine.
-
----
-
-## 3. Initialize the Database
-
-Create the database:
-
-```sql
-CREATE DATABASE ProductDB;
-```
-
-Import the SQL script:
+### 4. Start the containers
 
 ```bash
-mysql -u <username> -p ProductDB < database/sql_script.sql
+docker compose up --build -d
 ```
 
----
+Open the application at:
 
-## 4. (Optional) Build and Push Your Own Docker Image
+```text
+http://localhost:8080/products
+```
 
-If you make changes to the application source code, you'll need to build a new Docker image and push it to your Docker Hub account.
+The application container listens on port `8080`. MySQL is exposed on port `3306`.
 
-### Build the Docker Image
-
-From the project root, run:
+Useful commands:
 
 ```bash
-docker build -t <your-dockerhub-username>/spring-mvc-app:latest .
+# Show container status
+docker compose ps
+
+# Follow application logs
+docker compose logs -f app
+
+# Stop containers and keep database data
+docker compose down
+
+# Stop containers and remove database data
+docker compose down -v
 ```
 
-### Log in to Docker Hub
+The `db_data` volume stores MySQL data. Removing it permanently deletes the local database contents.
+
+## Run with Maven
+
+To build the WAR outside Docker, install Java 17 and Maven, then run:
+
+```bash
+mvn clean verify
+```
+
+The WAR file is written to `target/spring-ecommerce-app.war`.
+
+The application still requires a reachable MySQL database at runtime. Configure the database connection with the environment variables described above.
+
+## Database
+
+The schema script is located at [`database/sql_script.sql`](database/sql_script.sql). It creates the `ProductDB` database and these tables:
+
+- `product`
+- `product_details`
+
+When using Docker Compose, MySQL creates `ProductDB` from `MYSQL_DATABASE`. Hibernate then uses `hibernate.hbm2ddl.auto=update`.
+
+For a manually managed MySQL server, run:
+
+```bash
+mysql -u <username> -p < database/sql_script.sql
+```
+
+Update the JDBC URL, username, and password in `.env` to match that server.
+
+## Docker Image Publishing
+
+The workflow at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) is manually triggered with `workflow_dispatch`. It:
+
+1. Checks out the repository.
+2. Logs in to Docker Hub.
+3. Builds the application image.
+4. Pushes the `latest` tag to Docker Hub.
+
+Configure these GitHub repository secrets before running it:
+
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+
+The image name is:
+
+```text
+<DOCKERHUB_USERNAME>/spring-mvc-app:latest
+```
+
+The same operation can be performed locally after renaming the Dockerfile:
 
 ```bash
 docker login
+docker build -t <DOCKERHUB_USERNAME>/spring-mvc-app:latest .
+docker push <DOCKERHUB_USERNAME>/spring-mvc-app:latest
 ```
 
-Enter your Docker Hub username and password when prompted.
+## Project Structure
 
-### Push the Image
-
-```bash
-docker push <your-dockerhub-username>/spring-mvc-app:latest
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── build.yml               # Manual Docker Hub image workflow
+├── database/
+│   └── sql_script.sql              # MySQL schema
+├── docs/
+│   ├── images/                     # Application screenshots
+│   └── video/                      # Demonstration video files
+├── src/
+│   └── main/
+│       ├── java/com/adminPanel/app/
+│       │   ├── config/
+│       │   │   ├── HibernateConfig.java
+│       │   │   └── WebConfig.java
+│       │   ├── controller/
+│       │   │   └── ProductController.java
+│       │   ├── dao/
+│       │   │   ├── ProductDao.java
+│       │   │   └── ProductDaoImpl.java
+│       │   ├── entity/
+│       │   │   ├── Product.java
+│       │   │   └── ProductDetails.java
+│       │   └── service/
+│       │       ├── ProductService.java
+│       │       └── ProductServiceImpl.java
+│       └── webapp/
+│           ├── resources/
+│           │   ├── css/
+│           │   ├── images/
+│           │   └── js/
+│           └── WEB-INF/
+│               ├── view/
+│               │   ├── product-form.jsp
+│               │   ├── product-list.jsp
+│               │   └── product-view.jsp
+│               └── web.xml
+├── .env                            # Local environment file, not committed
+├── env_example                     # Root environment example
+├── docker-compose.yml
+├── dockerfile
+├── pom.xml
+└── README.md
 ```
 
-Once the image has been pushed successfully, update the `image` field in your `docker-compose.yml` file to point to your Docker Hub repository.
+## Known Limitations
 
----
+- The Dockerfile is currently lowercase (`dockerfile`), but Docker Compose and the GitHub Actions workflow expect `Dockerfile` on case-sensitive systems.
+- The GitHub Actions workflow is a manual image-publishing workflow. It does not deploy the application to a server.
+- The local Compose configuration uses root credentials for convenience and is not a production security configuration.
 
-## 5. Configure Docker Compose
+## License
 
-Open the `docker-compose.yml` file and update the `image` field with the Docker image you want to use.
-
-For example:
-
-```yaml
-version: "3.8"
-
-services:
-  app:
-    image: <your-dockerhub-username>/spring-mvc-app:latest
-    container_name: spring_mvc_app
-    ports:
-      - "8080:8080"
-    env_file:
-      - .env
-```
-
-After updating the image name, save the file and continue with the next step.
-
----
-
-## 6. Start the Application
-
-Pull the latest image (optional but recommended):
-
-```bash
-docker compose pull
-```
-
-Start the container:
-
-```bash
-docker compose up -d
-```
-
-Stop the container:
-
-```bash
-docker compose down
-```
-
-View application logs:
-
-```bash
-docker compose logs -f app
-```
-
----
-
-## 6. Access the Application
-
-Once the container is running, open your browser and visit:
-
-```
-http://localhost:8080/spring-ecommerce-app/products
-```
-
-If you're running the container on a remote server (such as AWS EC2), replace `localhost` with your server's public IP or domain name:
-
-```
-http://<SERVER_IP>:8080/spring-ecommerce-app/products
-```
+No license is currently specified for this project.
