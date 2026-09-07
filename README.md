@@ -79,17 +79,7 @@ git clone https://github.com/abdelrahmanelhabal/spring-ecommerce-app.git
 cd spring-ecommerce-app
 ```
 
-### 2. Resolve the Dockerfile name
-
-The repository currently contains a lowercase file named `dockerfile`, while `docker-compose.yml` refers to `Dockerfile`. Docker filenames are case-sensitive on Linux. Rename the file before using Compose:
-
-```bash
-mv dockerfile Dockerfile
-```
-
-The GitHub Actions workflow also uses Docker's default `Dockerfile` lookup, so this rename is required for that workflow to build successfully.
-
-### 3. Create `.env`
+### 2. Create `.env`
 
 Create `.env` in the repository root. Do not commit this file.
 
@@ -110,7 +100,7 @@ hibernate.current_session_context_class=org.springframework.orm.hibernate5.Sprin
 
 These values are suitable for local development only. Use a strong password and external secret management for any shared or production environment.
 
-### 4. Start the containers
+### 3. Start the containers
 
 ```bash
 docker compose up --build -d
@@ -173,7 +163,7 @@ Update the JDBC URL, username, and password in `.env` to match that server.
 
 ## Docker Image Publishing
 
-The workflow at [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) is manually triggered with `workflow_dispatch`. It:
+The workflow at [`.github/workflows/build.yml`](.github/workflows/build.yml) is manually triggered with `workflow_dispatch`. It:
 
 1. Checks out the repository.
 2. Logs in to Docker Hub.
@@ -239,7 +229,6 @@ docker push <DOCKERHUB_USERNAME>/spring-mvc-app:latest
 │               │   ├── product-list.jsp
 │               │   └── product-view.jsp
 │               └── web.xml
-├── .env                            # Local environment file, not committed
 ├── env_example                     # Root environment example
 ├── docker-compose.yml
 ├── dockerfile
@@ -248,11 +237,5 @@ docker push <DOCKERHUB_USERNAME>/spring-mvc-app:latest
 ```
 
 ## Known Limitations
-
-- The Dockerfile is currently lowercase (`dockerfile`), but Docker Compose and the GitHub Actions workflow expect `Dockerfile` on case-sensitive systems.
 - The GitHub Actions workflow is a manual image-publishing workflow. It does not deploy the application to a server.
 - The local Compose configuration uses root credentials for convenience and is not a production security configuration.
-
-## License
-
-No license is currently specified for this project.
