@@ -1,34 +1,23 @@
-version: '3.8'
+name: spring-boot-ecommerce-project
 
 services:
-  db:
-    image: mysql:8.0
-    container_name: mysql_db 
-    env_file:
-      - .env 
-    ports:
-      - "3306:3306"
-    volumes:
-      - db_data:/var/lib/mysql
-    networks:
-      - app_network
-
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: spring_mvc_app
-    depends_on:
-      - db   
+    build: .
+    image: spring-boot-ecommerce-project
     ports:
       - "8080:8080"
-    env_file:
-      - .env  
+    environment:
+      hibernate.connection.driver_class: com.mysql.cj.jdbc.Driver
+      hibernate.connection.url: jdbc:mysql://db:3306/ProductDB?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      hibernate.connection.username: root
+      hibernate.connection.password: ${MYSQL_ROOT_PASSWORD}
+      hibernate.dialect: org.hibernate.dialect.MySQL8Dialect
+      hibernate.show_sql: "true"
+      hibernate.hbm2ddl.auto: update
+      hibernate.current_session_context_class: org.springframework.orm.hibernate5.SpringSessionContext
     networks:
-      - app_network  
-
-volumes:
-  db_data:
+      - ecommerce-net
 
 networks:
-  app_network:  
+  ecommerce-net:
+    external: true
